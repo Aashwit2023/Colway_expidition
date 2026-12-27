@@ -7,7 +7,7 @@ import CountUp from './CountUp/CountUp';
 
 export default function HomeAboutVisual() {
   return (
-    <section className="container my-16 px-4 md:px-8">
+    <section className="w-[92%] max-w-[1280px] mx-auto my-14 md:my-20">
       <div className="bg-gradient-to-br from-[#fcfbf9] via-white to-[#f6f3ee] border border-[#eee8df] rounded-[2.5rem] p-6 sm:p-10 md:p-14 shadow-[0_12px_45px_rgba(0,0,0,0.04)] overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
@@ -130,7 +130,7 @@ export default function HomeAboutVisual() {
               </div>
 
               {/* Floating Certified Badge */}
-              <div className="absolute -top-4 -right-4 sm:-right-6 bg-[#ff7a18] text-white rounded-2xl py-2.5 px-4 shadow-lg flex items-center gap-2 border-2 border-white">
+              <div className="absolute top-3 right-3 sm:-top-4 sm:-right-5 bg-[#ff7a18] text-white rounded-2xl py-2.5 px-4 shadow-lg flex items-center gap-2 border-2 border-white">
                 <Award size={16} />
                 <span className="text-xs font-bold font-mono uppercase tracking-wider">
                   Certified Leads

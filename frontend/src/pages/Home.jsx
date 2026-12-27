@@ -16,6 +16,8 @@ import FAQ from "../components/FAQ/FAQ.jsx";
 import HomeAboutVisual from "../components/HomeAboutVisual";
 import CountUp from "../components/CountUp/CountUp";
 import GoogleReviews from "../components/GoogleReviews";
+import HomeJournalPreview from "../components/blog/HomeJournalPreview.jsx";
+import SEOHead, { BASE_URL, ORGANIZATION_SCHEMA } from "../components/SEOHead.jsx";
 
 export default function Home() {
   const { byTrek, general: generalTreks } = useTreksMedia();
@@ -153,15 +155,31 @@ export default function Home() {
 
   return (
     <>
+      <SEOHead
+        title="Colway Expedition — Himalayan Treks, Peak Expeditions & Mountaineering"
+        description="Guided Himalayan treks, 6,000m & 7,000m peak expeditions, mountaineering training, and cultural mountain journeys across Himachal Pradesh, Uttarakhand, Ladakh, Kashmir & Nepal."
+        canonicalPath="/"
+        schemas={[
+          ORGANIZATION_SCHEMA,
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": `${BASE_URL}/#website`,
+            url: `${BASE_URL}/`,
+            name: "Colway Expedition",
+            publisher: { "@id": `${BASE_URL}/#organization` }
+          }
+        ]}
+      />
       <TrekSlider treks={treks} />
 
       <ExploreTheme id="upcoming-activities" items={upcomingActivities} heading="Upcoming Activities" />
 
       <HomeAboutVisual />
 
-      <section className="why-choose-us container">
+      <section className="why-choose-us w-[92%] max-w-[1280px] mx-auto">
         <h2>Why Travelers Choose Us</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-2 w-full">
           {/* Happy Trekkers */}
           <div className="bg-white rounded-2xl p-6 text-center border-2 border-[#ff7a18] shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col justify-between transition-transform hover:-translate-y-2 cursor-default w-full h-full">
             <div>
@@ -236,6 +254,8 @@ export default function Home() {
       </section>
 
       <GoogleReviews />
+
+      <HomeJournalPreview />
 
       <FAQ />
     </>

@@ -164,7 +164,7 @@ export default function AnnouncementBanner() {
   return (
     <aside
       aria-label="Announcement Banner"
-      className="sticky-announcement-banner w-full bg-gradient-to-r from-[#0c0d10] via-[#142338] to-[#0c0d10] text-white text-xs overflow-hidden backdrop-blur-md transition-all duration-300 border-b border-orange-500/25 relative select-none"
+      className="sticky-announcement-banner sticky top-[64px] min-[960px]:top-[76px] z-40 w-full bg-gradient-to-r from-[#0c0d10] via-[#142338] to-[#0c0d10] text-white text-xs overflow-hidden backdrop-blur-md transition-all duration-300 border-b border-orange-500/25 select-none"
     >
       {/* Ambient Top/Bottom Light and Glow Effects */}
       <div className="orange-sweep-light" />
@@ -201,7 +201,7 @@ export default function AnnouncementBanner() {
 
             {/* Highlight Tag (e.g. discount code or slots left) */}
             {currentItem.highlight && (
-              <span className="text-[10px] font-mono text-amber-300 font-bold bg-black/40 px-1.5 py-0.2 rounded border border-amber-500/30">
+              <span className="text-[10px] font-mono text-amber-300 font-bold bg-black/40 px-1.5 py-0.5 rounded border border-amber-500/30">
                 {currentItem.highlight}
               </span>
             )}
@@ -280,7 +280,13 @@ export default function AnnouncementBanner() {
         </div>
 
         {/* 2. Middle Smooth Continuous Rolling Marquee */}
-        <div className="overflow-hidden flex-1 relative h-full flex items-center">
+        <div
+          className="overflow-hidden flex-1 relative h-full flex items-center"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 28px, black calc(100% - 28px), transparent)',
+            maskImage: 'linear-gradient(to right, transparent, black 28px, black calc(100% - 28px), transparent)',
+          }}
+        >
           <div className="animate-horizontal-roll flex items-center gap-10 whitespace-nowrap pl-4">
             
             {/* First loop of diverse items */}

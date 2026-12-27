@@ -1,38 +1,49 @@
 import mongoose from "mongoose";
+
 const participantsSchema = new mongoose.Schema({
     name: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     age: {
         type: Number,
         required: true
     },
     phoneNumber: {
-        type: Number
+        type: String,
+        trim: true
     },
     emergencyContact: {
-        type: Number
+        type: String,
+        trim: true
     },
     address: {
-        type: String
+        type: String,
+        trim: true
     },
     gender: {
-        type: String
+        type: String,
+        trim: true
     }
-})
+});
+
 const bookingSchema = new mongoose.Schema({
     userEmail: {
         type: String,
-        required: true
+        required: true,
+        lowercase: true,
+        trim: true
     },
     trekName: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     trekDate: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     participants: [participantsSchema],
     totalMembers: {

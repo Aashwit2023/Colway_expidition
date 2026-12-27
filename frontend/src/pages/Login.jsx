@@ -65,12 +65,13 @@ export default function Login() {
 
   return (
     <div
-      className="relative min-h-screen bg-cover bg-center bg-no-repeat"
+      className="relative min-h-[calc(100vh-110px)] bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: `url(${loginimg})` }}
     >
-      <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-16">
+      <div className="absolute inset-0 bg-black/35" />
+      <div className="relative z-10 flex min-h-[calc(100vh-110px)] items-center justify-center px-4 py-10 md:py-14">
         <form onSubmit={handleSubmit} className="w-full max-w-[450px]">
-          <div className="bg-white/95 backdrop-blur-sm p-8 rounded-2xl shadow-2xl flex flex-col">
+          <div className="bg-white/95 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-2xl flex flex-col">
             <h2 className="text-3xl font-bold text-gray-800 mb-2">Login to Colway Expeditions</h2>
             <p className="text-gray-600 mb-6 text-sm font-medium">Welcome back! Please sign in to your account.</p>
             <input type="email" name="email" placeholder="Email"

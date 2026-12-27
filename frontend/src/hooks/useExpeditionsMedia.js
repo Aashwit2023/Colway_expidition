@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_ORIGIN } from '../api/api';
 
 /**
  * Hook to retrieve all expedition photos grouped by specific subfolders
@@ -14,9 +15,8 @@ export default function useExpeditionsMedia() {
 
   useEffect(() => {
     let isMounted = true;
-    const baseUrl = import.meta.env.VITE_BASE_URL || 'http://localhost:3000';
 
-    fetch(`${baseUrl}/api/media/expeditions`)
+    fetch(`${API_ORIGIN}/api/media/expeditions`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch expeditions media');
         return res.json();

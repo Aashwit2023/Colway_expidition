@@ -4,6 +4,14 @@ import { ArrowLeft, Clock, ShieldCheck, QrCode, Sparkles, CheckCircle } from 'lu
 import { updateBooking } from '../api/api';
 import toast from 'react-hot-toast';
 import { expeditions } from '../data/expeditions';
+import { buildCloudinaryUrl, CLOUDINARY_ASSETS } from '../utils/cloudinary.js';
+import localQrCode from '../assets/my_qr_code.png';
+
+const myQrCode = buildCloudinaryUrl(CLOUDINARY_ASSETS.payments.my_qr_code, {
+  width: 600,
+  quality: 'auto',
+  format: 'auto',
+});
 
 export default function PaymentPage() {
   const location = useLocation();
@@ -90,6 +98,10 @@ export default function PaymentPage() {
   };
 
   const handleConfirmPayment = async () => {
+    if (!bookingId) {
+      toast.error('Booking reference missing. Please go back and resubmit participant details.');
+      return;
+    }
     setIsSubmitting(true);
     try {
       const { response, data } = await updateBooking(bookingId, { isPaymentCompleted: true });
@@ -117,7 +129,7 @@ export default function PaymentPage() {
   };
 
   return (
-    <section className="min-h-[calc(100vh-160px)] bg-slate-50 py-16">
+    <section className="min-h-[calc(100vh-160px)] bg-slate-50 py-8 sm:py-12 md:py-16">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         
         <button
@@ -134,7 +146,7 @@ export default function PaymentPage() {
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
           
           {/* Left Column: Review details */}
-          <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-xl">
+          <div className="rounded-3xl md:rounded-[32px] border border-slate-200 bg-white p-5 sm:p-8 shadow-xl">
             <span className="text-xs uppercase tracking-[0.35em] text-orange-500 font-bold block mb-2">Step 2: Payment Review</span>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Review Booking Details</h1>
             <p className="mt-3 text-sm leading-6 text-slate-600">
@@ -217,8 +229,8 @@ export default function PaymentPage() {
           </div>
 
           {/* Right Column: Payment instructions and blurred QR */}
-          <div className="lg:sticky lg:top-8 space-y-6">
-            <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-xl relative overflow-hidden flex flex-col items-center">
+          <div className="lg:sticky lg:top-36 space-y-6">
+            <div className="rounded-3xl md:rounded-[32px] border border-slate-200 bg-white p-5 sm:p-8 shadow-xl relative overflow-hidden flex flex-col items-center">
               
               {/* Safe Payment Badge */}
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-6">
@@ -261,6 +273,11 @@ export default function PaymentPage() {
                   <img 
                     src={qrCodeUrl} 
                     alt="UPI Payment QR Code" 
+                    onError={() => {
+                      if (qrCodeUrl !== localQrCode) {
+                        setQrCodeUrl(localQrCode);
+                      }
+                    }}
                     className={`w-full h-full object-contain p-4 transition-all duration-500 ${
                       isQrRevealed ? 'blur-0' : 'blur-lg select-none pointer-events-none'
                     }`}

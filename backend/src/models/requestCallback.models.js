@@ -3,34 +3,39 @@ import mongoose from 'mongoose';
 const requestCallback = new mongoose.Schema({
     firstName: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     lastName: {
         type: String,
+        trim: true
     },
     email: {
         type: String,
         required: true,
         lowercase: true,
-        unique: false
+        trim: true
     },
     phone: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     whatsapp: {
         type: String,
         required: true,
+        trim: true
     },
     city: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     experience: {
-        type: String, 
-        enum: ["First Trek", "1-2 Treks", "3+ Treks"]
+        type: String,
+        enum: ["", "First Trek", "1-2 Treks", "3+ Treks"],
+        default: ""
     },
-
     concerns: {
         type: [String],
         enum: ["Fitness", "Gear", "Altitude"],
@@ -46,6 +51,7 @@ const requestCallback = new mongoose.Schema({
             "Himachal Pradesh",
             "Uttarakhand",
             "Jammu & Kashmir",
+            "Ladakh",
             "Eastern India",
             "Southern India",
             "Central India",
@@ -56,17 +62,19 @@ const requestCallback = new mongoose.Schema({
     specialProgram: {
         type: String,
         enum: [
-        "Corporate Trek",
-        "School Trek",
-        "Custom Expedition",
-        "Family Trek with Children",
-        "Seniors Trek"
-        ]
+            "",
+            "Corporate Trek",
+            "School Trek",
+            "Custom Expedition",
+            "Family Trek with Children",
+            "Seniors Trek"
+        ],
+        default: ""
     },
     treks: {
         type: String,
-        enum: ["Hampta Pass", "Valley of Flowers", "Sandakphu Trek", "Kedarkantha Trek"],
-        required: true
+        required: true,
+        trim: true
     },
     call: {
         type: String,
@@ -75,9 +83,10 @@ const requestCallback = new mongoose.Schema({
     },
     slots: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     }
-}, {timestamps: true});
+}, { timestamps: true });
 
 const requestCallbackModel = mongoose.model("requestCallback", requestCallback);
 export default requestCallbackModel;

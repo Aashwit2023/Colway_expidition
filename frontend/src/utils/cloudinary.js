@@ -3,7 +3,7 @@
  * Production-ready URL generation, responsive srcset calculation, and asset registry
  */
 
-export const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'n2tlqhzj';
+export const CLOUD_NAME = import.meta.env?.VITE_CLOUDINARY_CLOUD_NAME || 'n2tlqhzj';
 export const CLOUDINARY_BASE_URL = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload`;
 
 /**

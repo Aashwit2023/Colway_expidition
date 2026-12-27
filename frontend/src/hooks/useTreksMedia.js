@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_ORIGIN } from '../api/api';
 
 /**
  * Hook to retrieve all trek photos dynamically grouped by trek subfolders
@@ -14,9 +15,8 @@ export default function useTreksMedia() {
 
   useEffect(() => {
     let isMounted = true;
-    const baseUrl = import.meta.env.VITE_BASE_URL || 'http://localhost:3000';
 
-    fetch(`${baseUrl}/api/media/treks`)
+    fetch(`${API_ORIGIN}/api/media/treks`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch treks media');
         return res.json();

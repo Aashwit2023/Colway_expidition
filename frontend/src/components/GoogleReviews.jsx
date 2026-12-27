@@ -151,7 +151,7 @@ export default function GoogleReviews() {
   };
 
   return (
-    <section className="container my-20 px-4 md:px-8" id="google-reviews">
+    <section className="w-[92%] max-w-[1280px] mx-auto my-14 md:my-20 scroll-mt-32" id="google-reviews">
       {/* Main Container Card */}
       <div className="bg-gradient-to-b from-[#FAF9F5] to-[#FFFFFF] rounded-[2.5rem] border border-[#E8E4DA] p-6 sm:p-10 md:p-14 shadow-[0_18px_60px_rgba(26,54,93,0.06)] relative overflow-hidden">
         
@@ -453,8 +453,8 @@ export default function GoogleReviews() {
 
       {/* Review Modal Form */}
       {isReviewModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative">
+        <div className="fixed inset-0 z-[2500] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-gray-100 relative">
             
             {/* Close Button */}
             <button

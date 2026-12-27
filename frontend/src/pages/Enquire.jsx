@@ -4,9 +4,12 @@ import "react-phone-input-2/lib/style.css";
 import Select from "react-select";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { requestCallback } from '../api/api';
+import { sendToWhatsApp } from '../utils/whatsapp';
 import toast from 'react-hot-toast';
 import { buildCloudinaryUrl, CLOUDINARY_ASSETS } from '../utils/cloudinary.js';
+import { themes as trekPackages } from '../data/treks';
+import { expeditions as expeditionPackages } from '../data/expeditions';
+import SEOHead, { ORGANIZATION_SCHEMA } from '../components/SEOHead.jsx';
 
 export default function Enquire() {
   const cllbck = buildCloudinaryUrl(CLOUDINARY_ASSETS.banners.cllbck, { width: 1920, quality: 'auto', format: 'auto' });
@@ -68,6 +71,7 @@ export default function Enquire() {
     { value: "Himachal Pradesh", label: "Himachal Pradesh" },
     { value: "Uttarakhand", label: "Uttarakhand" },
     { value: "Jammu & Kashmir", label: "Jammu & Kashmir" },
+    { value: "Ladakh", label: "Ladakh" },
     { value: "Eastern India", label: "Eastern India" },
     { value: "Southern India", label: "Southern India" },
     { value: "Central India", label: "Central India" },
@@ -104,13 +108,25 @@ export default function Enquire() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    console.log("Form data", formData);
-    // send to your backend or API
 
     try {
-      const { response, data } = await requestCallback(formData);
-      if (response.ok) {
-        toast.success(data.message || "Request submitted successfully! We will get back to you soon.");
+      sendToWhatsApp("New Callback Request", [
+        ["Name", `${formData.firstName} ${formData.lastName}`],
+        ["Email", formData.email],
+        ["Phone", formData.phone],
+        ["WhatsApp", formData.whatsapp],
+        ["City", formData.city],
+        ["Previous trekking experience", formData.experience],
+        ["Concerns", formData.concerns],
+        ["Planning month", formData.month],
+        ["Region", formData.region],
+        ["Special program", formData.specialProgram],
+        ["Trek / Expedition", formData.treks],
+        ["Wants a call", formData.call],
+        ["Preferred time slot", formData.slots],
+      ]);
+      {
+        toast.success("Opening WhatsApp... just press Send to share your details.");
         setFormData({
           firstName: "",
           lastName: "",
@@ -127,8 +143,6 @@ export default function Enquire() {
           call: "",
           slots: ""
         });
-      } else {
-        toast.error(data.message || "Submission failed. Please try again.");
       }
     } catch (error) {
       console.log(error);
@@ -154,14 +168,20 @@ export default function Enquire() {
 
   return (
     <div
-      className="flex min-h-screen items-start justify-center bg-cover bg-center bg-fixed py-10 px-4"
+      className="flex min-h-[calc(100vh-110px)] items-start justify-center bg-cover bg-center bg-scroll md:bg-fixed py-10 md:py-14 px-4"
       style={{ backgroundImage: `url(${cllbck})` }}
     >
       <form
-        className="flex w-full max-w-[700px] flex-col rounded-xl bg-white/95 p-6 md:p-10 shadow-2xl font-serif"
+        className="flex w-full max-w-[700px] flex-col rounded-2xl bg-white/95 p-6 sm:p-8 md:p-10 shadow-2xl font-sans"
         onSubmit={handleSubmit}
       >
         <h1 className="text-center text-3xl md:text-4xl font-bold text-[#160e83] mb-2">Request a callback?</h1>
+        <SEOHead
+          title="Plan Your Himalayan Trek — Request a Trek Advisor Callback | Colway Expedition"
+          description="Schedule a 1-on-1 callback with Colway Expedition Trek Advisors to choose the right Himalayan trek, verify seasonal dates, and plan fitness & gear preparation."
+          canonicalPath="/enquire"
+          schemas={[ORGANIZATION_SCHEMA]}
+        />
         <h2 className="text-center text-xl md:text-2xl font-medium text-gray-800 mb-6">Plan Your Himalayan Trek With Us</h2>
 
         <h6 className='text-center text-sm text-gray-600 mb-8 px-2'>
@@ -225,6 +245,7 @@ export default function Enquire() {
                 inputStyle={{ 
                   width: '100%', 
                   height: '42px', 
+                  paddingLeft: '48px',
                   fontSize: '14px', 
                   borderRadius: '4px',
                   border: '1px solid #ccc'
@@ -255,6 +276,7 @@ export default function Enquire() {
                 inputStyle={{ 
                   width: '100%', 
                   height: '42px', 
+                  paddingLeft: '48px',
                   fontSize: '14px', 
                   borderRadius: '4px',
                   border: '1px solid #ccc'
@@ -338,12 +360,21 @@ export default function Enquire() {
           </label>
           <div className="w-full md:w-1/2">
             <DatePicker
-              selected={formData.month ? new Date(formData.month + "-01") : null}
+              selected={
+                formData.month
+                  ? new Date(
+                      Number(formData.month.split("-")[0]),
+                      Number(formData.month.split("-")[1]) - 1,
+                      1
+                    )
+                  : null
+              }
               onChange={handleDateChange}
               dateFormat="MM/yyyy"
               showMonthYearPicker
               showFullMonthYearPicker
               placeholderText="Select Month-Year"
+              wrapperClassName="w-full"
               className="w-full p-2.5 border border-gray-300 rounded focus:border-[#f3b322] focus:ring-2 focus:ring-[#f3b322]/20 outline-none transition-all"
               required
             />
@@ -392,20 +423,36 @@ export default function Enquire() {
 
         <div className="mt-4">
           <label className="block font-semibold text-gray-800 text-lg mb-2">
-            Treks <span className="text-red-500 font-bold ml-1">*</span>
+            Trek / Expedition <span className="text-red-500 font-bold ml-1">*</span>
           </label>
           <select 
             name="treks" 
             value={formData.treks} 
             onChange={handleChange} 
             required
-            className="w-full md:w-1/2 p-2.5 border border-gray-300 rounded focus:border-[#f3b322] outline-none transition-all bg-white"
+            className="w-full md:w-3/5 p-2.5 border border-gray-300 rounded focus:border-[#f3b322] outline-none transition-all bg-white"
           >
-            <option value="">Select Trek</option>
-            <option>Hampta Pass</option>
-            <option>Valley of Flowers</option>
-            <option>Sandakphu Trek</option>
-            <option>Kedarkantha Trek</option>
+            <option value="">Select Trek or Expedition</option>
+            <optgroup label="Himalayan Treks">
+              {trekPackages.map((trek) => (
+                <option key={trek.slug} value={trek.title}>
+                  {trek.title}
+                </option>
+              ))}
+              <option value="Valley of Flowers">Valley of Flowers</option>
+              <option value="Sandakphu Trek">Sandakphu Trek</option>
+            </optgroup>
+            <optgroup label="Peak Expeditions">
+              {expeditionPackages.map((exp) => (
+                <option key={exp.slug} value={exp.title}>
+                  {exp.title}
+                </option>
+              ))}
+              <option value="Mount Kailash Kora">Mount Kailash Kora</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="Not Decided Yet (Need Guidance)">Not Decided Yet (Need Guidance)</option>
+            </optgroup>
           </select>
         </div>
 
@@ -463,7 +510,7 @@ export default function Enquire() {
               : 'bg-[#ff7a18] hover:bg-[#e66a15] shadow-lg hover:shadow-xl transform hover:-translate-y-0.5'
           }`}
         >
-          {loading ? "Submitting..." : "Request Callback"}
+          {loading ? "Opening WhatsApp..." : "Continue with WhatsApp"}
         </button>
       </form>
     </div>

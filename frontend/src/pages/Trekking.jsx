@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useMemo } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
+import SEOHead, { ORGANIZATION_SCHEMA } from '../components/SEOHead.jsx';
 import HeroSection from '../components/HeroSection';
 import Trekking_cards from '../components/Trekking_cards/Trekking_cards.jsx';
 import TrekModal from '../components/Trekking_cards/TrekModal.jsx';
@@ -72,7 +73,21 @@ export default function Trekking() {
   };
 
   return (
-    <div className="bg-white min-h-screen pb-32">
+    <div className="bg-white min-h-screen pb-16 md:pb-24">
+      <SEOHead
+        title={
+          selectedTrek
+            ? `${selectedTrek.title} (${selectedTrek.days}) — Itinerary & Dates | Colway Expedition`
+            : 'Guided Himalayan Treks in Uttarakhand, Himachal, Kashmir & Nepal | Colway Expedition'
+        }
+        description={
+          selectedTrek
+            ? selectedTrek.description
+            : 'Explore guided Himalayan treks with Colway Expedition—from beginner winter snow treks in Uttarakhand to dramatic high-pass crossovers in Himachal Pradesh, Kashmir, and Nepal.'
+        }
+        canonicalPath={selectedTrek ? `/trekking/${selectedTrek.slug}` : '/trekking'}
+        schemas={[ORGANIZATION_SCHEMA]}
+      />
       {/* Sticky Hero Background */}
       <HeroSection
         images={trekImages}
@@ -81,13 +96,28 @@ export default function Trekking() {
       />
 
       {/* Main Content Area - Modernized Overlay - COMPACT SPACING */}
-      <div className="relative z-20 max-w-[1400px] mx-auto px-4 md:px-6 -mt-16 md:-mt-34 pt-40 ">
-        <div className="bg-white/80 backdrop-blur-md rounded-[2.5rem] p-6 md:p-10 shadow-2xl border border-white/40 mb-10 pt-0 mt-0">
-          <div className="max-w-4xl mx-auto text-center mb-12">
-            <h2 className="text-4xl md:text-6xl font-black text-gray-900 mb-6 italic tracking-tighter">Epic Trails Await</h2>
-            <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full mb-8"></div>
-            <p className="text-xl text-gray-600 font-light leading-relaxed">
+      <div className="relative z-20 max-w-[1360px] mx-auto px-4 sm:px-6 -mt-16 md:-mt-24">
+        <div className="bg-white/90 backdrop-blur-md rounded-3xl md:rounded-[2.5rem] p-6 sm:p-8 md:p-12 shadow-2xl border border-gray-100 mb-10">
+          <div className="max-w-4xl mx-auto text-center mb-10 md:mb-12">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-6 italic tracking-tighter">Epic Trails Await</h2>
+            <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full mb-6 md:mb-8"></div>
+            <p className="text-base sm:text-xl text-gray-600 font-light leading-relaxed">
               Our trekking programs are designed to provide both challenge and serenity. Explore our carefully curated journeys across the Himalayas.
+              <span className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold not-italic">
+                <span className="text-gray-400 uppercase tracking-wider mr-1">Pre-Trek Guides:</span>
+                <Link to="/blog/complete-beginners-guide-to-himalayan-trekking" className="px-3.5 py-1.5 rounded-full bg-orange-50 text-[#c2540a] border border-orange-200 hover:bg-[#ff7a18] hover:text-white transition-colors">
+                  Beginner&apos;s Guide
+                </Link>
+                <Link to="/blog/how-to-choose-the-right-trek-by-fitness-and-experience" className="px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1a365d] border border-blue-200 hover:bg-[#1a365d] hover:text-white transition-colors">
+                  Choose By Fitness
+                </Link>
+                <Link to="/blog/ultimate-himalayan-trekking-packing-checklist" className="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-700 hover:text-white transition-colors">
+                  Packing Checklist
+                </Link>
+                <Link to="/blog/understanding-altitude-sickness-and-mountain-safety" className="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-700 hover:text-white transition-colors">
+                  Altitude Safety
+                </Link>
+              </span>
             </p>
           </div>
 
