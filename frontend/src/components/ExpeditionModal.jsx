@@ -145,7 +145,7 @@ const ExpeditionModal = ({ trek, isOpen, onClose, onViewDates }) => {
               className="w-full h-full object-cover transition-all duration-700"
             />
             {/* Thumbnails Overlay */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 px-4 w-full max-w-xl justify-center overflow-x-auto pb-2 scrollbar-hide z-10">
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 px-4 w-fit max-w-[92%] mx-auto justify-start overflow-x-auto pb-2 scrollbar-hide z-10">
               {(trek.images || [trek.image]).map((img, idx) => (
                 <button
                   key={idx}
@@ -187,7 +187,7 @@ const ExpeditionModal = ({ trek, isOpen, onClose, onViewDates }) => {
                   </div>
 
                   {/* Pricing / Booking Card */}
-                  <div className="bg-white border border-gray-100 shadow-xl rounded-2xl p-6 w-full max-w-xs shrink-0 self-start">
+                  <div className="bg-white border border-gray-100 shadow-xl rounded-2xl p-6 w-full md:max-w-xs shrink-0 self-start">
                     <p className="text-[11px] uppercase tracking-[0.14em] text-gray-400 font-bold">
                       Starting From
                     </p>
@@ -509,7 +509,7 @@ const ExpeditionModal = ({ trek, isOpen, onClose, onViewDates }) => {
 
         {/* Sticky Global Action Bar */}
         <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 w-full max-w-md px-4 transition-all duration-500 transform ${
-          showSticky ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-20 opacity-0 scale-90'
+          showSticky ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-20 opacity-0 scale-90 pointer-events-none'
         }`}>
           <div className="bg-gray-900/95 backdrop-blur-xl border border-white/10 rounded-3xl p-4 flex items-center justify-between shadow-2xl">
             <div className="pl-3">

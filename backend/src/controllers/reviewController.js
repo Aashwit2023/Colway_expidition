@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Review from "../models/review.models.js";
 
 const GOOGLE_PLACE_ID = process.env.GOOGLE_PLACE_ID || "ChIJ8YB8pUSHBDkRtn_MBsu-Qjo";
@@ -166,6 +167,10 @@ export const markHelpful = async (req, res) => {
     const { id } = req.params;
     if (id.startsWith("google_")) {
       return res.status(200).json({ success: true, helpful: 2 });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: "Invalid review ID" });
     }
 
     const review = await Review.findByIdAndUpdate(

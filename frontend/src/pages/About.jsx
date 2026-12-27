@@ -2,12 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import AboutSection from '../components/AboutSection';
 import { buildCloudinaryUrl, CLOUDINARY_ASSETS } from '../utils/cloudinary.js';
+import SEOHead, { ORGANIZATION_SCHEMA } from '../components/SEOHead.jsx';
 
 export default function About() {
   const heroImage = buildCloudinaryUrl(CLOUDINARY_ASSETS.treks.trekking33, { width: 1920, quality: 'auto', format: 'auto' });
 
   return (
     <div className="bg-[#fbfaf8] min-h-screen text-[#1c1d20]">
+      <SEOHead
+        title="About Colway Expedition — Himalayan Mountaineering & Safety Philosophy"
+        description="Learn about Colway Expedition in Manali, Himachal Pradesh: our high-altitude Himalayan trekking, 6,000m–7,000m mountaineering leadership, acclimatisation philosophy, and safety standards."
+        canonicalPath="/about"
+        ogImage={heroImage}
+        schemas={[ORGANIZATION_SCHEMA]}
+      />
       
       {/* Editorial Alpine Hero (White Expeditions Style) */}
       <section className="relative min-h-[70vh] sm:min-h-[80vh] flex items-end bg-[#11110f] text-white overflow-hidden pt-28 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-12">

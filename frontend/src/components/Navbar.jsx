@@ -11,7 +11,11 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen); 
+    setIsOpen((prev) => !prev);
+  };
+
+  const closeMenu = () => {
+    setIsOpen(false);
   };
 
   const handleLogout = () => {
@@ -25,22 +29,23 @@ export default function Navbar() {
 
   return (
     <nav className="nav border-b-2 border-yellow-300">
-      <div className="w-[90%] max-w-300 mx-auto flex justify-between items-center">
+      <div className="w-[92%] max-w-[1280px] mx-auto flex justify-between items-center">
         <Link to="/">
           <h2>Colway Expedition</h2>
         </Link>
 
-        <div className="flex items-center gap-4 md:gap-0">
+        <div className="flex items-center gap-3 min-[960px]:gap-0">
           <div className={`links ${isOpen ? 'open' : ''}`}>
-            <Link to="/" onClick={toggleMenu}>Home</Link>
-            <Link to="/about" onClick={toggleMenu}>About Us</Link>
-            <Link to="/activities" onClick={toggleMenu}>Activities</Link>
-            <Link to="/enquire" onClick={toggleMenu}>Enquire</Link>
-            <Link to="/contact" onClick={toggleMenu}>Contact Us</Link>
+            <Link to="/" onClick={closeMenu}>Home</Link>
+            <Link to="/about" onClick={closeMenu}>About Us</Link>
+            <Link to="/activities" onClick={closeMenu}>Activities</Link>
+            <Link to="/blog" onClick={closeMenu}>Blog</Link>
+            <Link to="/enquire" onClick={closeMenu}>Enquire</Link>
+            <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
             {!user && (
               <>
-                <Link to="/login" onClick={toggleMenu}>Login</Link>
-                <Link to="/signup" className="btn" onClick={toggleMenu}>
+                <Link to="/login" onClick={closeMenu}>Login</Link>
+                <Link to="/signup" className="btn" onClick={closeMenu}>
                   Sign Up
                 </Link>
               </>
@@ -51,7 +56,7 @@ export default function Navbar() {
             <div className="relative z-50">
               <button 
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-2 text-white hover:text-yellow-300 font-semibold focus:outline-none transition-all cursor-pointer py-1 md:ml-6"
+                className="flex items-center gap-2 text-white hover:text-yellow-300 font-semibold focus:outline-none transition-all cursor-pointer py-1 min-[960px]:ml-5"
               >
                 <div className="w-8 h-8 rounded-full bg-yellow-400 text-blue-900 flex items-center justify-center font-bold uppercase shadow-sm">
                   {user.firstname ? user.firstname[0] : <User size={16} />}
@@ -85,7 +90,7 @@ export default function Navbar() {
             </div>
           )}
 
-          <button className="hamburger" onClick={toggleMenu}>
+          <button className="hamburger" onClick={toggleMenu} aria-label="Toggle navigation menu">
             <span className="bar"></span>
             <span className="bar"></span>
             <span className="bar"></span>

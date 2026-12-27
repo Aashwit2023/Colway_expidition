@@ -70,7 +70,7 @@ const ActivitiesPage = () => {
   ];
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="activities-page bg-white min-h-screen">
       {/* Sticky Hero Section */}
       <HeroSection 
         images={[adventureImage, trekkingImage, villageImage]}
@@ -79,8 +79,8 @@ const ActivitiesPage = () => {
       />
 
       {/* Activities Grid - Expanded Container for Wider Cards */}
-      <div className="relative z-20 max-w-[1500px] mx-auto px-6 md:px-10 lg:px-12 -mt-24 md:-mt-40 pt-60">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+      <div className="relative z-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 -mt-16 md:-mt-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {activities.map((activity, index) => (
             <div 
               key={index} 
@@ -95,13 +95,13 @@ const ActivitiesPage = () => {
       </div>
 
       {/* Why Choose Us Section - Consistent Expanded Width */}
-      <div className="mt-40 mb-56 max-w-[1500px] mx-auto px-6 md:px-10 lg:px-12 pb-10">
+      <div className="mt-16 md:mt-24 pb-16 md:pb-24 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div 
           ref={(el) => (scrollRef.current[4] = el)}
-          className="bg-gray-100 rounded-[3rem] p-12 md:p-24 opacity-0 translate-y-10 transition-all duration-1000 ease-out shadow-inner border border-gray-200"
+          className="bg-gray-100 rounded-3xl md:rounded-[3rem] p-8 sm:p-12 md:p-16 lg:p-20 opacity-0 translate-y-10 transition-all duration-1000 ease-out shadow-inner border border-gray-200"
         >
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 italic tracking-tight">
+          <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 italic tracking-tight">
               Why Choose Our Activities?
             </h2>
             <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full mb-8"></div>
@@ -130,9 +130,9 @@ const ActivitiesPage = () => {
         </div>
       </div>
 
-      {/* Easing transitions across the page style */}
+      {/* Easing transitions scoped to Activities page */}
       <style>{`
-        * {
+        .activities-page * {
           transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
         }
       `}</style>

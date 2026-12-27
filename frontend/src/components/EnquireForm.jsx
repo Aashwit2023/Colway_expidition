@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { sendToWhatsApp } from '../utils/whatsapp';
 
 export default function EnquireForm() {
   const [formData, setFormData] = useState({
@@ -17,9 +18,12 @@ export default function EnquireForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission here (e.g., send to backend)
-    console.log('Form submitted:', formData);
-    alert('Thank you for your enquiry! We will get back to you soon.');
+    sendToWhatsApp('New Enquiry', [
+      ['Name', formData.name],
+      ['Email', formData.email],
+      ['Phone', formData.phone],
+      ['Message', formData.message],
+    ]);
     // Reset form
     setFormData({
       name: '',
@@ -74,7 +78,7 @@ export default function EnquireForm() {
           type="submit"
           className="mb-4 p-3 bg-[#ff7a18] hover:bg-[#e66a15] text-white text-lg rounded font-semibold transition-all cursor-pointer"
         >
-          Submit Enquiry
+          Continue with WhatsApp
         </button>
       </form>
     </div>

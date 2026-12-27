@@ -14,7 +14,7 @@ export default function App() {
         reverseOrder={false}
         gutter={8}
         containerStyle={{
-          top: '100px',
+          top: '88px',
           right: '20px',
         }}
         toastOptions={{
@@ -58,7 +58,7 @@ export default function App() {
       />
       <ScrollToTop />
       <Navbar />
-      <main className="pt-[60px] md:pt-[80px]"> {/* Responsive offset for fixed navbar */}
+      <main className="pt-[64px] min-[960px]:pt-[76px]"> {/* Exact offset for fixed navbar */}
         <AnnouncementBanner />
         <AppRoutes />
       </main>

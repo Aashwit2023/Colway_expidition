@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_ORIGIN } from '../api/api';
 
 /**
  * Hook to dynamically discover and retrieve images from a Cloudinary folder via backend API
@@ -15,10 +16,9 @@ export default function useCloudinaryFolder(folderName = 'colway_expeditions', m
     setLoading(true);
     setError(null);
 
-    const baseUrl = import.meta.env.VITE_BASE_URL || 'http://localhost:3000';
     const cleanFolder = folderName || 'Colway treks/Expeditions';
 
-    fetch(`${baseUrl}/api/media?folder=${encodeURIComponent(cleanFolder)}&max_results=${maxResults}`)
+    fetch(`${API_ORIGIN}/api/media?folder=${encodeURIComponent(cleanFolder)}&max_results=${maxResults}`)
       .then((res) => {
         if (!res.ok) throw new Error(`Failed to fetch media from folder: ${folderName}`);
         return res.json();

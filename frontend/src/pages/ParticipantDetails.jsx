@@ -6,6 +6,7 @@ import { themes } from '../data/treks';
 import { expeditions } from '../data/expeditions';
 import { createBooking, updateBooking } from '../api/api';
 import toast from 'react-hot-toast';
+import { sendToWhatsApp } from '../utils/whatsapp';
 
 export default function ParticipantDetails() {
   const location = useLocation();
@@ -23,12 +24,13 @@ export default function ParticipantDetails() {
       ? Object.values(matchedTrekBySlug.dates)[0][0].date
       : 'May 2 - May 14',
     count: 1,
-    participants: [{ name: '', age: '' }],
+    participants: [{ name: '', age: '', phoneNumber: '', emergencyContact: '', address: '', gender: '' }],
   };
 
   const [bookingData, setBookingData] = useState(location.state?.bookingState || defaultBooking);
   const [selectedExtras, setSelectedExtras] = useState(location.state?.selectedExtras || {});
   const [bookingId, setBookingId] = useState(location.state?.bookingId || null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (location.state?.bookingState) {
@@ -115,6 +117,20 @@ export default function ParticipantDetails() {
     });
   }
 
+  useEffect(() => {
+    const maxQty = Math.max(1, Number(bookingData.count) || 1);
+    setSelectedExtras((prev) => {
+      let changed = false;
+      const next = {};
+      for (const [label, qty] of Object.entries(prev)) {
+        const clamped = Math.min(qty, maxQty);
+        if (clamped !== qty) changed = true;
+        next[label] = clamped;
+      }
+      return changed ? next : prev;
+    });
+  }, [bookingData.count]);
+
   const handleQuantityChange = (label, delta) => {
     setSelectedExtras((prev) => {
       const currentQty = prev[label] || 0;
@@ -144,7 +160,37 @@ export default function ParticipantDetails() {
   const isValid = validateBookingData(bookingData);
 
   const handleSubmit = async () => {
-    if (!isValid) return;
+    if (!isValid || isSubmitting) return;
+    setIsSubmitting(true);
+
+    // Send everything to WhatsApp immediately (inside the click, so popups aren't blocked)
+    const extrasLines = Object.entries(selectedExtras)
+      .filter(([, qty]) => qty > 0)
+      .map(([label, qty]) => {
+        const item = extraChargesList.find((x) => x.label === label);
+        return `  - ${label} x${qty}${item && item.price > 0 ? ` (Rs. ${(item.price * qty).toLocaleString('en-IN')})` : ''}`;
+      });
+    const participantLines = bookingData.participants.flatMap((p, i) => [
+      '',
+      `*Participant ${i + 1}*`,
+      `Name: ${p.name}`,
+      `Age: ${p.age}`,
+      `Gender: ${p.gender || '-'}`,
+      `Phone: ${p.phoneNumber || '-'}`,
+      `Emergency contact: ${p.emergencyContact || '-'}`,
+      `Address: ${p.address || '-'}`,
+    ]);
+    sendToWhatsApp('New Trek Booking Enquiry', [
+      ['Booked by', `${user.firstname || ''} ${user.lastname || ''}`],
+      ['Email', user.email],
+      ['Trek', bookingData.trek],
+      ['Departure', bookingData.date],
+      ['Participants', bookingData.count],
+      ['Base price (per person)', `Rs. ${basePrice.toLocaleString('en-IN')}`],
+      ...(extrasLines.length ? ['*Extras:*', ...extrasLines] : []),
+      ['Total price', `Rs. ${grandTotal.toLocaleString('en-IN')}`],
+      ...participantLines,
+    ]);
 
     try {
       const items = Object.entries(selectedExtras)
@@ -182,47 +228,24 @@ export default function ParticipantDetails() {
         throw new Error(data.message || 'Failed to save booking.');
       }
       
-      toast.success(data.message || 'Booking saved successfully!');
-      
-      const savedBookingId = data.booking?._id || bookingId;
-      
-      // Update the current page's history state so browser Back button has it
-      navigate(window.location.pathname, {
-        replace: true,
-        state: {
-          bookingState: bookingData,
-          selectedExtras,
-          bookingId: savedBookingId
-        }
-      });
-
-      // Navigate to booking payment/confirmation page
-      const currentSlug = slug || matchedTrek?.slug || '';
-      const isExp = expeditions.some((e) => e.slug === currentSlug);
-      const targetPrefix = isExp ? 'expeditions' : 'trekking';
-      navigate(`/${targetPrefix}/${currentSlug}/participants-details/booking-payment`, {
-        state: {
-          bookingPayload: payload,
-          bookingId: savedBookingId,
-          bookingState: bookingData,
-          extraChargesList,
-          selectedExtras,
-          grandTotal
-        }
-      });
+      toast.success('Opening WhatsApp... just press Send to confirm your booking details.');
+      setBookingId(data.booking?._id || bookingId);
     } catch (error) {
-      console.error('Booking submission failed:', error);
-      toast.error(error.message || 'Unable to continue to payment.');
+      // Details were already sent through WhatsApp; backend save is best-effort.
+      console.error('Booking save failed:', error);
+      toast.success('Opening WhatsApp... just press Send to confirm your booking details.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <section className="min-h-[calc(100vh-160px)] bg-slate-50 py-16">
+    <section className="min-h-[calc(100vh-160px)] bg-slate-50 py-8 sm:py-12 md:py-16">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
           
           {/* Left Column: Form & Title */}
-          <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-xl">
+          <div className="rounded-3xl md:rounded-[32px] border border-slate-200 bg-white p-5 sm:p-8 shadow-xl">
             <p className="text-xs uppercase tracking-[0.35em] text-orange-500">Booked trek summary</p>
             <h1 className="mt-4 text-4xl font-semibold text-slate-900">Participant information</h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 mb-8">
@@ -236,8 +259,8 @@ export default function ParticipantDetails() {
           </div>
 
           {/* Right Column: Sticky Booking Summary & Pricing */}
-          <div className="lg:sticky lg:top-8 space-y-6">
-            <div className="rounded-[32px] border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="lg:sticky lg:top-36 space-y-6">
+            <div className="rounded-3xl md:rounded-[32px] border border-slate-200 bg-white p-5 sm:p-6 shadow-xl">
               <p className="text-xs uppercase tracking-[0.25em] text-slate-500 font-semibold mb-5">Booking summary</p>
               
               <div className="space-y-4 border-b border-slate-100 pb-5">
@@ -279,7 +302,7 @@ export default function ParticipantDetails() {
                       return (
                         <div 
                           key={idx} 
-                          className="flex items-center justify-between group select-none text-slate-750"
+                          className="flex items-center justify-between group select-none text-slate-700"
                         >
                           <div className="text-sm flex-1 pr-4">
                             <div className="font-medium text-slate-800 group-hover:text-slate-950 transition-colors">
@@ -365,10 +388,10 @@ export default function ParticipantDetails() {
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  disabled={!isValid}
-                  className={`w-full sm:w-auto rounded-2xl px-5 py-3 text-sm font-semibold transition text-center ${isValid ? 'bg-orange-600 text-white hover:bg-orange-700 shadow-md hover:shadow-lg hover:-translate-y-0.5' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}`}
+                  disabled={!isValid || isSubmitting}
+                  className={`w-full sm:w-auto rounded-2xl px-5 py-3 text-sm font-semibold transition text-center ${isValid && !isSubmitting ? 'bg-orange-600 text-white hover:bg-orange-700 shadow-md hover:shadow-lg hover:-translate-y-0.5' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}`}
                 >
-                  Continue
+                  {isSubmitting ? 'Opening WhatsApp...' : 'Continue with WhatsApp'}
                 </button>
               </div>
 

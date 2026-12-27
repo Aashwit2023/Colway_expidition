@@ -69,7 +69,7 @@ export default function TrekSlider({ treks }) {
   }, [nextSlide]);
 
   return (
-    <section className="relative w-full h-[85vh] min-h-[600px] bg-[#1a365d] overflow-hidden">
+    <section className="relative w-full h-[calc(100vh-116px)] min-[960px]:h-[calc(100vh-122px)] min-h-[540px] max-h-[860px] bg-[#1a365d] overflow-hidden">
       <AnimatePresence initial={false} custom={direction}>
         <motion.div
           key={currentIndex}
@@ -95,8 +95,8 @@ export default function TrekSlider({ treks }) {
           </div>
 
           {/* Content Container */}
-          <div className="absolute inset-0 flex items-center">
-            <div className="container mx-auto px-6 md:px-12 lg:px-24">
+          <div className="absolute inset-0 flex items-center pb-20 md:pb-0">
+            <div className="w-[92%] max-w-[1280px] mx-auto">
               <div className="max-w-2xl">
                 <motion.div
                   custom={0}
@@ -175,7 +175,7 @@ export default function TrekSlider({ treks }) {
       </AnimatePresence>
 
       {/* Navigation Controls */}
-      <div className="absolute bottom-6 md:bottom-12 left-6 right-6 md:left-auto md:right-12 flex flex-col md:flex-row items-center justify-between md:justify-end gap-6 z-20">
+      <div className="absolute bottom-6 md:bottom-12 left-6 right-6 md:left-auto md:right-12 flex flex-col md:flex-row items-center justify-between md:justify-end gap-3 md:gap-6 z-20">
         <div className="flex space-x-2 w-full md:w-auto justify-center">
           {treks.map((_, index) => (
             <button

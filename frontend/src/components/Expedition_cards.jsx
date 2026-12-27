@@ -19,7 +19,7 @@ function Expedition_cards({ items, heading, onOpenModal }, ref) {
       trek: selectedDates?.title || 'Booked Expedition',
       date: dateStr,
       count: 1,
-      participants: [{ name: '', age: '' }],
+      participants: [{ name: '', age: '', phoneNumber: '', emergencyContact: '', address: '', gender: '' }],
     };
 
     const targetUrl = `/expeditions/${targetSlug}/participants-details`;
@@ -155,7 +155,7 @@ function Expedition_cards({ items, heading, onOpenModal }, ref) {
               {/* Content Section - Light theme glassmorphism */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-850 mb-2 group-hover:text-blue-600 transition-colors tracking-tight italic">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors tracking-tight italic">
                     {theme.title}
                   </h3>
                   <p className="text-gray-500 text-sm font-light leading-relaxed mb-6 line-clamp-3">
@@ -196,8 +196,8 @@ function Expedition_cards({ items, heading, onOpenModal }, ref) {
             <div className="relative w-full max-w-md mx-4 md:mx-0 bg-white/95 backdrop-blur-md rounded-3xl border border-white/40 shadow-2xl overflow-hidden animate-fadeIn z-10 text-gray-800">
 
               {/* Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-250 bg-gray-50/50">
-                <h2 className="text-xl font-bold text-gray-850">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gray-50/50">
+                <h2 className="text-xl font-bold text-gray-900">
                   Fixed Departures
                 </h2>
 

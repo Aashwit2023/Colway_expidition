@@ -272,11 +272,10 @@ export const validateBookingData = (bookingData) => {
   const lenValid = (bookingData.participants || []).length === Number(bookingData.count);
   
   if (!countValid || !lenValid) {
-    console.log('validateBookingData basic check failed:', { count: bookingData.count, countValid, lenValid, length: (bookingData.participants || []).length });
     return false;
   }
 
-  const results = (bookingData.participants || []).map((participant, index) => {
+  return (bookingData.participants || []).every((participant) => {
     const name = participant?.name?.trim() || '';
     const nameIsValid = name.length > 0 && /^[A-Za-z\s]+$/.test(name);
     const phoneNumber = participant?.phoneNumber?.toString().trim() || '';
@@ -294,17 +293,6 @@ export const validateBookingData = (bookingData) => {
       Number(participant.age) >= 5 &&
       Number(participant.age) <= 80;
 
-    console.log(`validateBookingData Participant #${index + 1}:`, {
-      name, nameIsValid,
-      phoneNumber, phoneIsValid,
-      emergencyContact, emergencyIsValid,
-      address, addressIsValid,
-      gender, genderIsValid,
-      age: participant?.age, ageIsValid
-    });
-
     return nameIsValid && phoneIsValid && emergencyIsValid && addressIsValid && genderIsValid && ageIsValid;
   });
-
-  return results.every(r => r === true);
 };

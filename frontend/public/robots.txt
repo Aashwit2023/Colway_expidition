@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /trekking/*/participants-details
+Disallow: /trekking/*/Participants-details
+Disallow: /expeditions/*/participants-details
+Disallow: /expeditions/*/Participants-details
+
+Sitemap: https://www.colwayexpedition.com/sitemap.xml

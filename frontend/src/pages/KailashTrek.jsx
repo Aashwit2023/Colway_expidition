@@ -6,20 +6,20 @@ const KailashTrek = () => {
   const kailashImage = buildCloudinaryUrl(CLOUDINARY_ASSETS.treks.everest_base_camp, { width: 1920, quality: 'auto', format: 'auto' });
 
   return (
-    <div className="bg-gray-50 min-h-screen pb-32">
+    <div className="bg-gray-50 min-h-screen pb-16 md:pb-24">
       <HeroSection 
         images={[kailashImage]}
         title="Mount Kailash Kora"
         subtitle="A sacred journey of spiritual awakening and physical endurance."
       />
 
-      <div className="container mx-auto px-6 md:px-10 lg:px-12 -mt-16 md:-mt-32 relative z-20">
-        <div className="max-w-6xl mx-auto bg-white rounded-[3rem] p-10 md:p-20 shadow-2xl border border-gray-100">
-          <div className="flex flex-col lg:flex-row gap-16 mb-20 items-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 md:-mt-24 relative z-20">
+        <div className="bg-white rounded-3xl md:rounded-[3rem] p-6 sm:p-10 md:p-16 shadow-2xl border border-gray-100">
+          <div className="flex flex-col lg:flex-row gap-10 lg:gap-14 mb-12 md:mb-16 items-center">
             <div className="flex-1">
               <span className="text-blue-600 font-bold tracking-widest uppercase text-sm mb-4 block">The Ultimate Pilgrimage</span>
-              <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8 font-serif italic">A Journey to the Divine</h2>
-              <div className="space-y-6 text-xl text-gray-600 font-light leading-relaxed">
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-gray-900 mb-6 md:mb-8 font-serif italic">A Journey to the Divine</h2>
+              <div className="space-y-6 text-base sm:text-xl text-gray-600 font-light leading-relaxed">
                 <p>
                   The Kailash Mansarovar Yatra is considered one of the most sacred pilgrimages in the world. Mount Kailash, reaching 6,638 meters, is revered by billions as the residence of divinity.
                 </p>
@@ -40,7 +40,7 @@ const KailashTrek = () => {
             </div>
           </div>
 
-          <div className="bg-gray-900 p-12 md:p-16 rounded-[3rem] text-white mb-20 shadow-2xl relative overflow-hidden">
+          <div className="bg-gray-900 p-6 sm:p-10 md:p-14 rounded-2xl md:rounded-[3rem] text-white mb-12 md:mb-16 shadow-2xl relative overflow-hidden">
             {/* Background pattern or subtle glow */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
             
@@ -85,18 +85,18 @@ const KailashTrek = () => {
             </ul>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-            <div className="p-10 bg-white border border-gray-100 rounded-[2rem] text-center shadow-lg transition-all hover:shadow-2xl">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+            <div className="p-6 sm:p-8 md:p-10 bg-white border border-gray-100 rounded-2xl md:rounded-[2rem] text-center shadow-lg transition-all hover:shadow-2xl">
               <p className="text-xs uppercase tracking-widest text-gray-500 mb-3 font-bold">Total Duration</p>
-              <p className="text-4xl font-black text-gray-900 tracking-tighter">14 Days</p>
+              <p className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tighter">14 Days</p>
             </div>
-            <div className="p-10 bg-white border border-gray-100 rounded-[2rem] text-center shadow-lg transition-all hover:shadow-2xl">
+            <div className="p-6 sm:p-8 md:p-10 bg-white border border-gray-100 rounded-2xl md:rounded-[2rem] text-center shadow-lg transition-all hover:shadow-2xl">
               <p className="text-xs uppercase tracking-widest text-gray-500 mb-3 font-bold">Peak Elevation</p>
-              <p className="text-4xl font-black text-gray-900 tracking-tighter">5,630 M</p>
+              <p className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tighter">5,630 M</p>
             </div>
-            <div className="p-10 bg-white border border-gray-100 rounded-[2rem] text-center shadow-lg transition-all hover:shadow-2xl">
+            <div className="p-6 sm:p-8 md:p-10 bg-white border border-gray-100 rounded-2xl md:rounded-[2rem] text-center shadow-lg transition-all hover:shadow-2xl">
               <p className="text-xs uppercase tracking-widest text-gray-500 mb-3 font-bold">Grade</p>
-              <p className="text-4xl font-black text-red-600 tracking-tighter uppercase">Extreme</p>
+              <p className="text-3xl sm:text-4xl font-black text-red-600 tracking-tighter uppercase">Extreme</p>
             </div>
           </div>
         </div>

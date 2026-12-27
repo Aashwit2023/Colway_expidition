@@ -19,7 +19,7 @@ function Trekking_cards({ items, heading, onOpenModal }, ref) {
       trek: selectedDates?.title || 'Booked Trek',
       date: dateStr,
       count: 1,
-      participants: [{ name: '', age: '' }],
+      participants: [{ name: '', age: '', phoneNumber: '', emergencyContact: '', address: '', gender: '' }],
     };
 
     const targetUrl = `/trekking/${targetSlug}/participants-details`;
@@ -197,7 +197,7 @@ function Trekking_cards({ items, heading, onOpenModal }, ref) {
         </div>
         {/* Global Dates Modal (renders once for selected trek) */}
         {selectedDates && createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[3000] flex items-center justify-center p-4">
             {/* Dark Backdrop Overlay */}
             <div
               className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"

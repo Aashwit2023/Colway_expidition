@@ -92,7 +92,7 @@ export default function ExploreTheme({ items, heading, id }) {
     };
 
     return (
-        <section className="explore-theme container" id={id}>
+        <section className="explore-theme scroll-mt-32" id={id}>
             <div className="theme-header-row">
                 <div>
                     <h2>{heading}</h2>

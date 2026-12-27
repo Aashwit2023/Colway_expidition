@@ -50,7 +50,7 @@ const FAQ = () => {
   };
 
   return (
-    <section id="faq" className="py-16 bg-gray-50">
+    <section id="faq" className="py-16 md:py-20 bg-gray-50 scroll-mt-32">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-[#1a365d] mb-4 font-serif">
